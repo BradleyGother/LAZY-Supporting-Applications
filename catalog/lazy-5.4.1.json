@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "lazy_version": "5.4.1",
+  "lazy_repository": "BradleyGother/LAYZ",
+  "platform": {
+    "operating_system": "Windows 10/11",
+    "architecture": "x64",
+    "python_requirement": "Python 3.10+"
+  },
+  "application_models": [
+    "qwen2.5:3b",
+    "qwen2.5vl:3b"
+  ],
+  "python_dependencies_file": "https://raw.githubusercontent.com/BradleyGother/LAYZ/main/lazy/v5.4/requirements.txt",
+  "supporting_software": [
+    {
+      "id": "python",
+      "display_name": "Python",
+      "required": true,
+      "candidate_version": null,
+      "compatibility_status": "HOLD",
+      "reason": "Exact Windows installer version and architecture have not yet been validated against LAZY 5.4.1 installation and update scripts.",
+      "last_known_good": null,
+      "release_asset": null,
+      "sha256": null
+    },
+    {
+      "id": "ollama",
+      "display_name": "Ollama for Windows",
+      "required": true,
+      "candidate_version": null,
+      "compatibility_status": "HOLD",
+      "reason": "Exact Windows installer version, API compatibility and model availability have not yet been validated against LAZY 5.4.1.",
+      "last_known_good": null,
+      "release_asset": null,
+      "sha256": null
+    },
+    {
+      "id": "vosk-model-small-en-us",
+      "display_name": "Vosk English speech model",
+      "required": true,
+      "candidate_version": null,
+      "compatibility_status": "HOLD",
+      "reason": "The exact model archive, source, licence and checksum must be validated before it is mirrored as an offline payload.",
+      "last_known_good": null,
+      "release_asset": null,
+      "sha256": null
+    },
+    {
+      "id": "ollama-model-qwen2.5-3b",
+      "display_name": "Ollama qwen2.5:3b model",
+      "required": true,
+      "candidate_version": null,
+      "compatibility_status": "HOLD",
+      "reason": "Offline model export/import format, exact model digest, size and redistribution terms must be verified.",
+      "last_known_good": null,
+      "release_asset": null,
+      "sha256": null
+    },
+    {
+      "id": "ollama-model-qwen2.5vl-3b",
+      "display_name": "Ollama qwen2.5vl:3b model",
+      "required": true,
+      "candidate_version": null,
+      "compatibility_status": "HOLD",
+      "reason": "Offline model export/import format, exact model digest, size and redistribution terms must be verified.",
+      "last_known_good": null,
+      "release_asset": null,
+      "sha256": null
+    }
+  ],
+  "distribution": {
+    "online_installer": {
+      "status": "PLANNED",
+      "release_asset": null
+    },
+    "offline_bundle": {
+      "status": "PLANNED",
+      "release_asset": null
+    },
+    "individual_support_assets": {
+      "status": "PLANNED"
+    }
+  },
+  "policy": {
+    "compatibility_gate_required": true,
+    "owner_approval_required_before_version_replacement": true,
+    "preserve_last_known_good_for_rollback": true,
+    "never_silently_upgrade_supporting_software": true
+  }
+}
