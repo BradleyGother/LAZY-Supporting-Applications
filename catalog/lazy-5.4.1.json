@@ -19,7 +19,7 @@
       "required": true,
       "candidate_version": null,
       "compatibility_status": "HOLD",
-      "reason": "Exact Windows installer version and architecture have not yet been validated against LAZY 5.4.1 installation and update scripts.",
+      "reason": "LAZY currently accepts Python 3.10+, but Python 3.10 reached end of life on 2026-10-01 and 3.10.22 has no Windows installer. A newer Python line may work, but the complete pinned dependency set and Windows install scripts have not been tested against it. Keep HOLD; do not silently select or replace the runtime.",
       "last_known_good": null,
       "release_asset": null,
       "sha256": null
@@ -30,7 +30,7 @@
       "required": true,
       "candidate_version": null,
       "compatibility_status": "HOLD",
-      "reason": "Exact Windows installer version, API compatibility and model availability have not yet been validated against LAZY 5.4.1.",
+      "reason": "The qwen2.5vl:3b model page states that Ollama 0.7.0 is required. This is a documented minimum constraint, not approval of a particular Ollama release. Test LAZY's API calls, Windows startup/shutdown and both models against a selected candidate before approval.",
       "last_known_good": null,
       "release_asset": null,
       "sha256": null
@@ -39,9 +39,9 @@
       "id": "vosk-model-small-en-us",
       "display_name": "Vosk English speech model",
       "required": true,
-      "candidate_version": null,
+      "candidate_version": "vosk-model-small-en-us-0.15",
       "compatibility_status": "HOLD",
-      "reason": "The exact model archive, source, licence and checksum must be validated before it is mirrored as an offline payload.",
+      "reason": "Confirmed this is the exact archive currently downloaded by LAZY 5.4.1's download_voice_model.py. The Vosk model catalogue lists it as approximately 40 MB and Apache 2.0. It remains HOLD until the exact archive checksum is independently verified and offline extraction/runtime tests pass.",
       "last_known_good": null,
       "release_asset": null,
       "sha256": null
@@ -52,7 +52,7 @@
       "required": true,
       "candidate_version": null,
       "compatibility_status": "HOLD",
-      "reason": "Offline model export/import format, exact model digest, size and redistribution terms must be verified.",
+      "reason": "The model tag exists and is approximately 1.9 GB, but its published model card identifies a Qwen Research License Agreement, not Apache 2.0. Redistribution in an offline package requires a licence/redistribution review; do not mirror this model payload until that review is complete. Offline export/import and digest verification also remain untested.",
       "last_known_good": null,
       "release_asset": null,
       "sha256": null
@@ -61,9 +61,9 @@
       "id": "ollama-model-qwen2.5vl-3b",
       "display_name": "Ollama qwen2.5vl:3b model",
       "required": true,
-      "candidate_version": null,
+      "candidate_version": "qwen2.5vl:3b",
       "compatibility_status": "HOLD",
-      "reason": "Offline model export/import format, exact model digest, size and redistribution terms must be verified.",
+      "reason": "The model tag exists, is approximately 3.2 GB and is listed under Apache 2.0. Its model page states Ollama 0.7.0 is required. Keep HOLD until the exact model digest, offline export/import, Windows runtime and LAZY integration are tested.",
       "last_known_good": null,
       "release_asset": null,
       "sha256": null
@@ -87,5 +87,24 @@
     "owner_approval_required_before_version_replacement": true,
     "preserve_last_known_good_for_rollback": true,
     "never_silently_upgrade_supporting_software": true
+  },
+  "compatibility_research": {
+    "checked_on": "2026-12-28",
+    "findings": [
+      "Ollama's Windows documentation lists Windows 10 22H2 or newer and at least 4 GB for the application binary; model storage is additional.",
+      "Ollama's qwen2.5vl:3b model page states Ollama 0.7.0 is required and lists a 3.2 GB model under Apache 2.0.",
+      "Ollama's qwen2.5:3b model page lists a 1.9 GB model and a Qwen Research License Agreement; redistribution needs review.",
+      "Python 3.10 reached end of life on 2026-10-01; Python 3.10.22 is source-only with no Windows installer. LAZY's current broad Python 3.10+ requirement therefore needs a tested supported runtime decision.",
+      "LAZY 5.4.1 currently downloads vosk-model-small-en-us-0.15 from alphacephei.com; the Vosk model catalogue lists it as approximately 40 MB and Apache 2.0."
+    ],
+    "sources": [
+      "https://github.com/ollama/ollama/blob/main/docs/windows.mdx",
+      "https://ollama.com/library/qwen2.5vl:3b",
+      "https://ollama.com/library/qwen2.5:3b",
+      "https://www.python.org/downloads/release/python-31022/",
+      "https://alphacephei.com/vosk/models"
+    ],
+    "decision": "HOLD",
+    "reason": "Public documentation confirms some model/runtime constraints, but no candidate package has yet passed full LAZY integration testing. The Qwen2.5 3B model redistribution terms also need review. No supporting-software versions are approved for replacement or publication."
   }
 }
