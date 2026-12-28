@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "track": "LAZY 5.5 compatibility candidate",
+  "branch": "testing/5.5-compatibility-python314-ollama-qwen-vosk",
+  "baseline": {
+    "lazy_version": "5.4.1",
+    "application_repository": "BradleyGother/LAYZ",
+    "supporting_repository": "BradleyGother/LAZY-Supporting-Applications",
+    "protected_branches": [
+      "main"
+    ],
+    "status": "PRESERVED"
+  },
+  "candidates": [
+    {
+      "id": "python",
+      "version": "3.14.11",
+      "architecture": "x64",
+      "status": "HOLD",
+      "test_scope": "Windows dependency installation, imports, unit tests, installer/launcher compatibility"
+    },
+    {
+      "id": "pillow",
+      "version": "13.x",
+      "status": "HOLD",
+      "test_scope": "Pillow and PyAutoGUI/PyScreeze compatibility"
+    },
+    {
+      "id": "ollama",
+      "version": "0.40.26",
+      "platform": "Windows",
+      "status": "HOLD",
+      "test_scope": "Isolated Windows installation, local API, chat and vision inference, shutdown"
+    },
+    {
+      "id": "vosk-python",
+      "version": "0.3.45",
+      "status": "HOLD",
+      "test_scope": "Python installation/import and real microphone recognition"
+    },
+    {
+      "id": "vosk-model",
+      "version": "vosk-model-small-en-us-0.15",
+      "status": "HOLD",
+      "test_scope": "Archive digest, offline extraction and recognition"
+    },
+    {
+      "id": "qwen-text",
+      "version": "qwen2.5:3b",
+      "status": "HOLD",
+      "test_scope": "Offline local inference, digest and redistribution licence review"
+    },
+    {
+      "id": "qwen-vision",
+      "version": "qwen2.5vl:3b",
+      "status": "HOLD",
+      "test_scope": "Offline local image inference and digest"
+    }
+  ],
+  "policy": {
+    "compatibility_gate_required": true,
+    "owner_approval_required_before_replacement": true,
+    "preserve_main_baseline": true,
+    "preserve_last_known_good_for_rollback": true,
+    "no_binary_or_model_publication_before_approval": true
+  },
+  "test_automation": {
+    "workflow": "BradleyGother/LAYZ/.github/workflows/compatibility-windows.yml",
+    "scope": [
+      "Python 3.14.11 x64",
+      "candidate dependency installation",
+      "required import checks",
+      "existing unit tests"
+    ],
+    "does_not_cover": [
+      "physical microphone",
+      "speaker output",
+      "GPU performance",
+      "Ollama model inference",
+      "offline install",
+      "browser-close process shutdown"
+    ]
+  }
+}
